@@ -1,8 +1,8 @@
 ```@meta
-CurrentModule = EigenValueSolvers
+CurrentModule = EigenvalueSolvers
 ```
 
-# EigenValueSolvers.jl
+# EigenvalueSolvers.jl
 
 A thin, uniform interface around the eigenvalue solvers of `LinearAlgebra`,
 [Arpack.jl](https://github.com/JuliaLinearAlgebra/Arpack.jl),
@@ -22,7 +22,7 @@ This package is inspired by the eigenvalue solvers of
 
 ```julia
 using Pkg
-Pkg.add("EigenValueSolvers")
+Pkg.add("EigenvalueSolvers")
 ```
 
 The backends are weak dependencies, loaded through package extensions. Only
@@ -52,7 +52,7 @@ A solver is a callable object. Calling it with a matrix `J` and a number of requ
 eigenpairs `nev` solves the standard eigenvalue problem `J⋅x = λ⋅x`:
 
 ```jldoctest quickstart
-julia> using EigenValueSolvers
+julia> using EigenvalueSolvers
 
 julia> J = [4.0 1.0 0.0; 1.0 3.0 1.0; 0.0 1.0 2.0];
 
@@ -111,7 +111,7 @@ Not every backend supports every target. For a solver that only handles symmetri
 [`supportedtargets`](@ref) lists the targets a solver accepts:
 
 ```jldoctest
-julia> using EigenValueSolvers
+julia> using EigenvalueSolvers
 
 julia> supportedtargets(EigLOBPCG)
 (:LR, :SR)
@@ -122,7 +122,7 @@ julia> supportedtargets(EigLOBPCG)
 `A⋅x = λ⋅B⋅x` is solved with [`gev`](@ref), which returns the same four elements:
 
 ```jldoctest
-julia> using EigenValueSolvers
+julia> using EigenvalueSolvers
 
 julia> A = [4.0 1.0 0.0; 1.0 3.0 1.0; 0.0 1.0 2.0];
 
@@ -142,7 +142,7 @@ compute the `nev` eigenvalues closest to `sigma`, and `which` only sets the orde
 result. Use this to compute the smallest eigenvalues of a large sparse matrix:
 
 ```julia
-using EigenValueSolvers, Arpack
+using EigenvalueSolvers, Arpack
 
 solver = EigArpack(-1.0, :SR)
 values, vectors, converged, numops = solver(K, 20)

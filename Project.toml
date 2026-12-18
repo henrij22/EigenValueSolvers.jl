@@ -1,4 +1,4 @@
-name = "EigenValueSolvers"
+name = "EigenvalueSolvers"
 uuid = "61c3bbe5-5a69-4256-958a-2912b3f39d32"
 version = "0.2.1"
 authors = ["Henrik Jakob <jakob@ibb.uni-stuttgart.de> and contributors"]
@@ -18,11 +18,11 @@ IterativeSolvers = "42fd0dbc-a981-5370-80f2-aaf504508153"
 KrylovKit = "0b1a1467-8014-51b9-945f-bf0ae24f4b77"
 
 [extensions]
-EigenValueSolversArnoldiMethodExt = "ArnoldiMethod"
-EigenValueSolversArpackExt = "Arpack"
-EigenValueSolversGenericArpackExt = "GenericArpack"
-EigenValueSolversIterativeSolversExt = "IterativeSolvers"
-EigenValueSolversKrylovKitExt = "KrylovKit"
+EigenvalueSolversArnoldiMethodExt = "ArnoldiMethod"
+EigenvalueSolversArpackExt = "Arpack"
+EigenvalueSolversGenericArpackExt = "GenericArpack"
+EigenvalueSolversIterativeSolversExt = "IterativeSolvers"
+EigenvalueSolversKrylovKitExt = "KrylovKit"
 
 [compat]
 ArgCheck = "2"

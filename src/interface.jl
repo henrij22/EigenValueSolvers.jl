@@ -223,7 +223,7 @@ function matrixrequired(l::AbstractEigenSolver, operators...)
 end
 
 """
-    EigenValueSolvers.eigsolve(l::AbstractEigenSolver, J, nev; kwargs...)
+    EigenvalueSolvers.eigsolve(l::AbstractEigenSolver, J, nev; kwargs...)
 
 The method a solver has to implement for the standard eigenvalue problem `J⋅x = λ⋅x`. It is
 what `l(J, nev; kwargs...)` forwards to, and it has to return the four elements documented
@@ -235,7 +235,7 @@ not loaded, or because `l` does not support standard eigenvalue problems at all.
 eigsolve(l::AbstractEigenSolver, J, nev::Int; kwargs...) = missingbackend(l, "standard eigenvalue problems")
 
 """
-    EigenValueSolvers.geneigsolve(l::AbstractEigenSolver, A, B, nev; kwargs...)
+    EigenvalueSolvers.geneigsolve(l::AbstractEigenSolver, A, B, nev; kwargs...)
 
 The method a solver has to implement for the generalized eigenvalue problem `A⋅x = λ⋅B⋅x`.
 It is what [`gev`](@ref) forwards to, and it has to return the four elements documented in
