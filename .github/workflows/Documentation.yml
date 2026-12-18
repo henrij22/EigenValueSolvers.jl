@@ -7,7 +7,7 @@ on:
   pull_request:
 permissions:
   contents: write  # Required when authenticating with `GITHUB_TOKEN`, not needed when authenticating with SSH deploy keys
-  pull-requests: read  # Required when using `push_preview=true`
+  pull-requests: write  # Required when using `push_preview=true`
   statuses: write  # Optional, used to report documentation build statuses
 concurrency:
   # Skip intermediate builds: always.
@@ -30,6 +30,6 @@ jobs:
       - name: Build and deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+          # DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
           GKSwstype: '100'
         run: julia --project=docs --color=yes docs/make.jl
