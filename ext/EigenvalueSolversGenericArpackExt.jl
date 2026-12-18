@@ -33,11 +33,11 @@ function symeigs(l::EigGenericArpack, matrices, nev::Int)
     return values, vectors, nconv ≥ n, stats.nopx
 end
 
-EigenvalueSolvers.eigsolve(l::EigGenericArpack, J, nev::Int; kwargs...) = matrixrequired(l, J)
-EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A, B, nev::Int; kwargs...) = matrixrequired(l, A, B)
+EigenvalueSolvers.eigsolve(l::EigGenericArpack, J, nev::Int) = matrixrequired(l, J)
+EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A, B, nev::Int) = matrixrequired(l, A, B)
 
-EigenvalueSolvers.eigsolve(l::EigGenericArpack, J::AbstractMatrix, nev::Int; kwargs...) = symeigs(l, (J,), nev)
-EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int; kwargs...) =
+EigenvalueSolvers.eigsolve(l::EigGenericArpack, J::AbstractMatrix, nev::Int) = symeigs(l, (J,), nev)
+EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
     symeigs(l, (A, B), nev)
 
 end

@@ -6,12 +6,12 @@ Supertype of all eigenvalue solvers.
 Every solver `l::AbstractEigenSolver` is callable and implements the *standard* eigenvalue
 problem `J⋅x = λ⋅x`
 
-    l(J, nev; kwargs...) -> (values, vectors, converged, numops)
+    l(J, nev) -> (values, vectors, converged, numops)
 
 and, if the underlying backend supports it, the *generalized* eigenvalue problem
 `A⋅x = λ⋅B⋅x` via [`gev`](@ref)
 
-    gev(l, A, B, nev; kwargs...) -> (values, vectors, converged, numops)
+    gev(l, A, B, nev) -> (values, vectors, converged, numops)
 
 Both return the same four elements:
 
@@ -25,6 +25,9 @@ Both return the same four elements:
 `vectors` is a matrix whose columns are the eigenvectors for all solvers except the
 matrix-free ones (see [`AbstractMFEigenSolver`](@ref)), which may return a vector of
 vectors. Use [`geteigenvector`](@ref) to access an eigenvector independently of the solver.
+
+Neither call takes keyword arguments. All options, including the keyword arguments
+forwarded to the backend, are set when the solver is constructed.
 """
 abstract type AbstractEigenSolver end
 
@@ -174,14 +177,14 @@ toarray(x) = Array(x)
 toarray(x::Array) = x
 
 """
-    gev(l::AbstractEigenSolver, A, B, nev; kwargs...) -> (values, vectors, converged, numops)
+    gev(l::AbstractEigenSolver, A, B, nev) -> (values, vectors, converged, numops)
 
 Solve the generalized eigenvalue problem `A⋅x = λ⋅B⋅x` for `nev` eigenpairs, see
 [`AbstractEigenSolver`](@ref) for the meaning of the return values.
 """
-gev(l::AbstractEigenSolver, A, B, nev::Int; kwargs...) = geneigsolve(l, A, B, nev; kwargs...)
+gev(l::AbstractEigenSolver, A, B, nev::Int) = geneigsolve(l, A, B, nev)
 
-(l::AbstractEigenSolver)(J, nev::Int; kwargs...) = eigsolve(l, J, nev; kwargs...)
+(l::AbstractEigenSolver)(J, nev::Int) = eigsolve(l, J, nev)
 
 # `eigsolve`/`geneigsolve` are the extension points. Solvers backed by a weak dependency
 # only get a method once that dependency is loaded, so the fallbacks below explain what is
@@ -223,19 +226,19 @@ function matrixrequired(l::AbstractEigenSolver, operators...)
 end
 
 """
-    EigenvalueSolvers.eigsolve(l::AbstractEigenSolver, J, nev; kwargs...)
+    EigenvalueSolvers.eigsolve(l::AbstractEigenSolver, J, nev)
 
 The method a solver has to implement for the standard eigenvalue problem `J⋅x = λ⋅x`. It is
-what `l(J, nev; kwargs...)` forwards to, and it has to return the four elements documented
+what `l(J, nev)` forwards to, and it has to return the four elements documented
 in [`AbstractEigenSolver`](@ref).
 
 The fallback throws, either because the package extension providing the backend of `l` is
 not loaded, or because `l` does not support standard eigenvalue problems at all.
 """
-eigsolve(l::AbstractEigenSolver, J, nev::Int; kwargs...) = missingbackend(l, "standard eigenvalue problems")
+eigsolve(l::AbstractEigenSolver, J, nev::Int) = missingbackend(l, "standard eigenvalue problems")
 
 """
-    EigenvalueSolvers.geneigsolve(l::AbstractEigenSolver, A, B, nev; kwargs...)
+    EigenvalueSolvers.geneigsolve(l::AbstractEigenSolver, A, B, nev)
 
 The method a solver has to implement for the generalized eigenvalue problem `A⋅x = λ⋅B⋅x`.
 It is what [`gev`](@ref) forwards to, and it has to return the four elements documented in
@@ -244,7 +247,7 @@ It is what [`gev`](@ref) forwards to, and it has to return the four elements doc
 The fallback throws, either because the package extension providing the backend of `l` is
 not loaded, or because `l` does not support generalized eigenvalue problems at all.
 """
-geneigsolve(l::AbstractEigenSolver, A, B, nev::Int; kwargs...) = missingbackend(l, "generalized eigenvalue problems")
+geneigsolve(l::AbstractEigenSolver, A, B, nev::Int) = missingbackend(l, "generalized eigenvalue problems")
 
 """
     ShiftInvert(F, B, n, tmp)

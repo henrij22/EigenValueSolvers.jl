@@ -49,11 +49,11 @@ function lobpcg(l::EigLOBPCG, A, B, nev::Int)
     return values, vectors, converged, iterations
 end
 
-EigenvalueSolvers.eigsolve(l::EigLOBPCG, J, nev::Int; kwargs...) = matrixrequired(l, J)
-EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A, B, nev::Int; kwargs...) = matrixrequired(l, A, B)
+EigenvalueSolvers.eigsolve(l::EigLOBPCG, J, nev::Int) = matrixrequired(l, J)
+EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A, B, nev::Int) = matrixrequired(l, A, B)
 
-EigenvalueSolvers.eigsolve(l::EigLOBPCG, J::AbstractMatrix, nev::Int; kwargs...) = lobpcg(l, J, nothing, nev)
-EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A::AbstractMatrix, B::AbstractMatrix, nev::Int; kwargs...) =
+EigenvalueSolvers.eigsolve(l::EigLOBPCG, J::AbstractMatrix, nev::Int) = lobpcg(l, J, nothing, nev)
+EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
     lobpcg(l, A, B, nev)
 
 end

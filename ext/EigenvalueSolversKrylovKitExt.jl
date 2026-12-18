@@ -12,6 +12,7 @@ function kwargs(l::EigKrylovKit)
         tol = l.tol,
         issymmetric = l.issymmetric,
         ishermitian = l.ishermitian,
+        l.kwargs...,
     )
 end
 
@@ -21,7 +22,7 @@ function needsstartvector(name)
     )
 end
 
-function EigenvalueSolvers.eigsolve(l::EigKrylovKit, J, nev::Int; kw...)
+function EigenvalueSolvers.eigsolve(l::EigKrylovKit, J, nev::Int)
     if J isa AbstractMatrix && isnothing(l.x₀)
         n = min(nev, size(J, 1))
         λ, ϕ, info = KrylovKit.eigsolve(J, n, l.which; kwargs(l)...)
@@ -38,7 +39,7 @@ function EigenvalueSolvers.eigsolve(l::EigKrylovKit, J, nev::Int; kw...)
     return values, vectors, info.converged ≥ n, info.numops
 end
 
-function EigenvalueSolvers.geneigsolve(l::EigKrylovKit, A, B, nev::Int; kw...)
+function EigenvalueSolvers.geneigsolve(l::EigKrylovKit, A, B, nev::Int)
     kws = (isposdef = l.isposdef, kwargs(l)...)
 
     # As for the standard problem, `A` and `B` may be arbitrary operators, in which case

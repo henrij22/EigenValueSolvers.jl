@@ -7,6 +7,16 @@
 - The package was renamed from `EigenValueSolvers` to `EigenvalueSolvers` ("eigenvalue" is
   one word). Replace `using EigenValueSolvers` with `using EigenvalueSolvers`; the UUID is
   unchanged, the package extensions are renamed accordingly.
+- Solver calls `l(J, nev)` and `gev(l, A, B, nev)` no longer accept keyword arguments. They
+  were silently ignored by every solver, so a misspelled or misplaced option went unnoticed;
+  passing one now throws a `MethodError`. Set options in the solver constructor instead. The
+  extension points `eigsolve`/`geneigsolve` lost their keyword arguments as well.
+
+### Added
+
+- `EigKrylovKit` forwards additional keyword arguments to `KrylovKit.eigsolve` and
+  `KrylovKit.geneigsolve` (e.g. `orth`, `eager`), like the other iterative solvers already do.
+  `krylovdim` and `verbosity` are rejected, use `dim` and `verbose`.
 
 ## v0.2.1
 
