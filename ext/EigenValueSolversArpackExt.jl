@@ -63,10 +63,10 @@ function shiftinvert(A, B, σ, nev::Int, kwargs)
     return realify((@. σ + inv(μ)), ϕ, A, B)..., nconv, nmult
 end
 
-EigenValueSolvers.eigsolve(l::EigArpack, J, nev::Int; kwargs...) = matrixrequired(l, J)
-EigenValueSolvers.geneigsolve(l::EigArpack, A, B, nev::Int; kwargs...) = matrixrequired(l, A, B)
+EigenValueSolvers.eigsolve(l::EigArpack, J, nev::Int) = matrixrequired(l, J)
+EigenValueSolvers.geneigsolve(l::EigArpack, A, B, nev::Int) = matrixrequired(l, A, B)
 
-function EigenValueSolvers.eigsolve(l::EigArpack, J::AbstractMatrix, nev::Int; kwargs...)
+function EigenValueSolvers.eigsolve(l::EigArpack, J::AbstractMatrix, nev::Int)
     n = min(nev, size(J, 1))
 
     if !isnothing(l.sigma)
@@ -87,7 +87,7 @@ function EigenValueSolvers.eigsolve(l::EigArpack, J::AbstractMatrix, nev::Int; k
     return values, vectors, nconv ≥ n, nmult
 end
 
-function EigenValueSolvers.geneigsolve(l::EigArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int; kwargs...)
+function EigenValueSolvers.geneigsolve(l::EigArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int)
     n = min(nev, size(A, 1))
 
     if !isnothing(l.sigma)

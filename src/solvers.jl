@@ -18,16 +18,16 @@ end
 
 EigDefault(; which::Symbol = :LR) = EigDefault(which)
 
-eigsolve(l::EigDefault, J, nev::Int; kwargs...) = matrixrequired(l, J)
-geneigsolve(l::EigDefault, A, B, nev::Int; kwargs...) = matrixrequired(l, A, B)
+eigsolve(l::EigDefault, J, nev::Int) = matrixrequired(l, J)
+geneigsolve(l::EigDefault, A, B, nev::Int) = matrixrequired(l, A, B)
 
-function eigsolve(l::EigDefault, J::AbstractMatrix, nev::Int; kwargs...)
+function eigsolve(l::EigDefault, J::AbstractMatrix, nev::Int)
     F = eigen(toarray(J))
     λ, ϕ = sortselect(F.values, F.vectors, nev, l.which)
     return λ, ϕ, length(λ) == min(nev, size(J, 1)), 1
 end
 
-function geneigsolve(l::EigDefault, A::AbstractMatrix, B::AbstractMatrix, nev::Int; kwargs...)
+function geneigsolve(l::EigDefault, A::AbstractMatrix, B::AbstractMatrix, nev::Int)
     F = eigen(toarray(A), toarray(B))
     λ, ϕ = sortselect(F.values, F.vectors, nev, l.which)
     return λ, ϕ, length(λ) == min(nev, size(A, 1)), 1
@@ -146,7 +146,7 @@ end
 backend(::EigArnoldiMethod) = :ArnoldiMethod
 
 """
-    EigKrylovKit(; kwargs...)
+    EigKrylovKit(; dim = 30, tol = 1e-4, maxiter = 100, verbose = 0, which = :LR, kwargs...)
 
 Matrix-free iterative eigen solver based on
 [KrylovKit.jl](https://github.com/Jutho/KrylovKit.jl). Requires `using KrylovKit`.
@@ -159,9 +159,11 @@ Supports the generalized eigenvalue problem through [`gev`](@ref), which require
 positive definite and `ishermitian` and `isposdef` to be set. `A` and `B` may be arbitrary
 operators there as well, again provided that `x₀` is supplied.
 
-See the fields below for the available keyword arguments.
+See the fields below for the available keyword arguments. Additional `kwargs` are forwarded
+to `KrylovKit.eigsolve` and `KrylovKit.geneigsolve`, except for `krylovdim` and `verbosity`,
+which are set through `dim` and `verbose`.
 """
-struct EigKrylovKit{T, Tvec} <: AbstractMFEigenSolver
+struct EigKrylovKit{T, Tvec, Tkw} <: AbstractMFEigenSolver
     "Krylov dimension"
     dim::Int
 
@@ -188,6 +190,9 @@ struct EigKrylovKit{T, Tvec} <: AbstractMFEigenSolver
 
     "Vector used to start the Krylov iterations, required if `J` is not an `AbstractMatrix`"
     x₀::Tvec
+
+    "Keyword arguments passed to `KrylovKit.eigsolve` and `KrylovKit.geneigsolve`"
+    kwargs::Tkw
 end
 
 function EigKrylovKit(;
@@ -200,13 +205,15 @@ function EigKrylovKit(;
         ishermitian::Bool = false,
         isposdef::Bool = false,
         x₀ = nothing,
+        kwargs...,
     )
     @argcheck dim > 0
     @argcheck maxiter > 0
     @argcheck tol > 0
     return EigKrylovKit(
         dim, tol, maxiter, verbose, checktarget(EigKrylovKit, which),
-        issymmetric, ishermitian, isposdef, x₀
+        issymmetric, ishermitian, isposdef, x₀,
+        checkreserved(EigKrylovKit, kwargs, (:krylovdim, :verbosity))
     )
 end
 

@@ -72,6 +72,9 @@ end
         @test_throws ArgumentError EigGenericArpack(; stats = nothing)
         @test_throws ArgumentError EigGenericArpack(; failonmaxiter = true)
         @test EigArpack(; maxiter = 10).kwargs[:maxiter] == 10
+        @test_throws ArgumentError EigKrylovKit(; krylovdim = 10)
+        @test_throws ArgumentError EigKrylovKit(; verbosity = 1)
+        @test EigKrylovKit(; eager = true).kwargs[:eager] == true
     end
 
     @testset "supported targets" begin
@@ -218,6 +221,26 @@ end
 
         # without a starting vector there is nothing for KrylovKit to iterate on
         @test_throws ArgumentError EigKrylovKit(; ishermitian = true)(x -> A * x, 2)
+    end
+
+    @testset "keyword arguments" begin
+        A = Float64[4 1 0; 1 3 1; 0 1 2]
+        B = Matrix(2.0I, 3, 3)
+
+        # options belong into the solver, the call itself takes no keywords
+        @test_throws MethodError EigDefault()(A, 1; maxiter = 5)
+        @test_throws MethodError gev(EigDefault(), A, B, 1; maxiter = 5)
+
+        # `EigKrylovKit` forwards its remaining keywords to KrylovKit
+        exact = sort(eigvals(Symmetric(A)); rev = true)
+        l = EigKrylovKit(;
+            which = :LR, ishermitian = true, tol = 1.0e-12, orth = KrylovKit.ClassicalGramSchmidt2()
+        )
+        λ, _, converged, _ = l(A, 2)
+        @test converged
+        @test real.(λ) ≈ exact[1:2]
+        @test_throws MethodError EigKrylovKit(; notakeyword = 1)(A, 1)
+        @test_throws MethodError gev(EigKrylovKit(; isposdef = true, ishermitian = true, notakeyword = 1), A, B, 1)
     end
 
     @testset "matrix-free generalized problem" begin
