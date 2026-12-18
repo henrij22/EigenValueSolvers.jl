@@ -1,4 +1,4 @@
-using Documenter, DocumenterCodeBlocks, EigenValueSolvers
+using Documenter, DocumenterCodeBlocks, EigenvalueSolvers
 
 # Load the weak dependencies so that the package extensions are available
 using ArnoldiMethod, Arpack, GenericArpack, IterativeSolvers, KrylovKit
@@ -11,18 +11,18 @@ if liveserver
 end
 
 DocMeta.setdocmeta!(
-    EigenValueSolvers, :DocTestSetup, :(using EigenValueSolvers, LinearAlgebra); recursive = true
+    EigenvalueSolvers, :DocTestSetup, :(using EigenvalueSolvers, LinearAlgebra); recursive = true
 )
 
 makedocs(;
     format = Documenter.HTML(;
-        canonical = "https://henrij22.github.io/EigenValueSolvers.jl/stable",
+        canonical = "https://henrij22.github.io/EigenvalueSolvers.jl/stable",
         collapselevel = 1,
     ),
-    repo = Documenter.Remotes.GitHub("henrij22", "EigenValueSolvers.jl"),
+    repo = Documenter.Remotes.GitHub("henrij22", "EigenvalueSolvers.jl"),
     plugins = [CodeBlocks()],
-    modules = [EigenValueSolvers],
-    sitename = "EigenValueSolvers.jl",
+    modules = [EigenvalueSolvers],
+    sitename = "EigenvalueSolvers.jl",
     checkdocs = :exports,
     pages = [
         "Home" => "index.md",
@@ -33,7 +33,7 @@ makedocs(;
 
 if !liveserver
     deploydocs(;
-        repo = "github.com/henrij22/EigenValueSolvers.jl.git",
+        repo = "github.com/henrij22/EigenvalueSolvers.jl.git",
         push_preview = true,
         versions = [
             "stable" => "v^",

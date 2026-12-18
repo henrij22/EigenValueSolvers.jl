@@ -1,5 +1,5 @@
 ```@meta
-CurrentModule = EigenValueSolvers
+CurrentModule = EigenvalueSolvers
 ```
 
 # Solvers
@@ -57,7 +57,7 @@ called as `factorize(M)`, and its result `F` only has to support
 `LinearAlgebra.ldiv!(y, F, x)`. To use a different solver, pass another function:
 
 ```julia
-using EigenValueSolvers, ArnoldiMethod, LinearAlgebra
+using EigenvalueSolvers, ArnoldiMethod, LinearAlgebra
 
 # a Cholesky factorization, if the shifted matrix is known to be positive definite
 EigArnoldiMethod(; sigma = 1.0e5, which = :SR, factorize = cholesky)
@@ -92,7 +92,7 @@ Requires `using KrylovKit`. This is the only matrix-free solver: `J` can be any 
 supports `J * x`. In that case a starting vector `x₀` is required.
 
 ```julia
-using EigenValueSolvers, KrylovKit
+using EigenvalueSolvers, KrylovKit
 
 solver = EigKrylovKit(; which = :LR, ishermitian = true, x₀ = rand(n))
 values, vectors, converged, numops = solver(x -> A * x, 4)
@@ -113,7 +113,7 @@ smallest eigenvalues without a factorization. This makes it an option when
 preconditioner `P`, which is applied as `ldiv!(P, x)`:
 
 ```julia
-using EigenValueSolvers, IterativeSolvers, LinearAlgebra
+using EigenvalueSolvers, IterativeSolvers, LinearAlgebra
 
 # an incomplete Cholesky or algebraic multigrid preconditioner belongs here
 solver = EigLOBPCG(; which = :SR, P = Diagonal(diag(K)), tol = 1.0e-10, maxiter = 500)
@@ -136,7 +136,7 @@ other than the four BLAS types. Together with `GenericSchur.jl` for dense matric
 allows eigenvalue computations in extended precision:
 
 ```julia
-using EigenValueSolvers, GenericArpack
+using EigenvalueSolvers, GenericArpack
 
 K = big.(stiffness_matrix)
 values, vectors, converged, numops = EigGenericArpack(; which = :SR)(K, 5)
@@ -148,9 +148,9 @@ has no shift. Use [`EigArpack`](@ref) or [`EigArnoldiMethod`](@ref) for shift-in
 ## Writing a new solver
 
 A new solver is a subtype of one of the abstract types below that implements
-[`EigenValueSolvers.eigsolve`](@ref) and, optionally,
-[`EigenValueSolvers.geneigsolve`](@ref). Both should pass the raw output of the backend
-through [`EigenValueSolvers.sortselect`](@ref), so that the order and the number of returned
+[`EigenvalueSolvers.eigsolve`](@ref) and, optionally,
+[`EigenvalueSolvers.geneigsolve`](@ref). Both should pass the raw output of the backend
+through [`EigenvalueSolvers.sortselect`](@ref), so that the order and the number of returned
 eigenpairs match the other solvers.
 
 If the backend does not support every entry of [`TARGETS`](@ref), define

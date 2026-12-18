@@ -4,6 +4,9 @@
 
 ### Breaking
 
+- The package was renamed from `EigenValueSolvers` to `EigenvalueSolvers` ("eigenvalue" is
+  one word). Replace `using EigenValueSolvers` with `using EigenvalueSolvers`; the UUID is
+  unchanged, the package extensions are renamed accordingly.
 - Solver calls `l(J, nev)` and `gev(l, A, B, nev)` no longer accept keyword arguments. They
   were silently ignored by every solver, so a misspelled or misplaced option went unnoticed;
   passing one now throws a `MethodError`. Set options in the solver constructor instead. The
@@ -85,7 +88,7 @@
 - Loading `GenericSchur.jl` makes `EigDefault` work on non-BLAS element types such as
   `BigFloat`. This needs no extension, it follows from `EigDefault` calling
   `LinearAlgebra.eigen`.
-- Documentation at <https://henrij22.github.io/EigenValueSolvers.jl>.
+- Documentation at <https://henrij22.github.io/EigenvalueSolvers.jl>.
 - `gev` support for `EigKrylovKit` via `KrylovKit.geneigsolve`, along with the new
   `isposdef` field.
 - `geteigenvector`, `getsolver` and `gev` are now exported.

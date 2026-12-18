@@ -1,5 +1,5 @@
 """
-    EigenValueSolvers
+    EigenvalueSolvers
 
 A thin, uniform interface around the eigenvalue solvers of `LinearAlgebra`, `Arpack.jl`,
 `ArnoldiMethod.jl`, `KrylovKit.jl`, `IterativeSolvers.jl` and `GenericArpack.jl`.
@@ -8,7 +8,7 @@ This package is heavily inspired by
 [`BifurcationKit.jl`](https://github.com/bifurcationkit/BifurcationKit.jl/blob/master/src/EigSolver.jl),
 which is released under the MIT "Expat" License.
 """
-module EigenValueSolvers
+module EigenvalueSolvers
 
 using LinearAlgebra: LinearAlgebra, eigen, ldiv!, lu, mul!
 using ArgCheck: @argcheck

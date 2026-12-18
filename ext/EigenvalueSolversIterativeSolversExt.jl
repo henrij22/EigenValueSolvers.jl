@@ -1,6 +1,6 @@
-module EigenValueSolversIterativeSolversExt
+module EigenvalueSolversIterativeSolversExt
 
-using EigenValueSolvers: EigenValueSolvers, EigLOBPCG, matrixrequired, sortselect
+using EigenvalueSolvers: EigenvalueSolvers, EigLOBPCG, matrixrequired, sortselect
 
 import IterativeSolvers
 
@@ -49,11 +49,11 @@ function lobpcg(l::EigLOBPCG, A, B, nev::Int)
     return values, vectors, converged, iterations
 end
 
-EigenValueSolvers.eigsolve(l::EigLOBPCG, J, nev::Int) = matrixrequired(l, J)
-EigenValueSolvers.geneigsolve(l::EigLOBPCG, A, B, nev::Int) = matrixrequired(l, A, B)
+EigenvalueSolvers.eigsolve(l::EigLOBPCG, J, nev::Int) = matrixrequired(l, J)
+EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A, B, nev::Int) = matrixrequired(l, A, B)
 
-EigenValueSolvers.eigsolve(l::EigLOBPCG, J::AbstractMatrix, nev::Int) = lobpcg(l, J, nothing, nev)
-EigenValueSolvers.geneigsolve(l::EigLOBPCG, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
+EigenvalueSolvers.eigsolve(l::EigLOBPCG, J::AbstractMatrix, nev::Int) = lobpcg(l, J, nothing, nev)
+EigenvalueSolvers.geneigsolve(l::EigLOBPCG, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
     lobpcg(l, A, B, nev)
 
 end

@@ -1,6 +1,6 @@
-module EigenValueSolversGenericArpackExt
+module EigenvalueSolversGenericArpackExt
 
-using EigenValueSolvers: EigenValueSolvers, EigGenericArpack, matrixrequired, sortselect
+using EigenvalueSolvers: EigenvalueSolvers, EigGenericArpack, matrixrequired, sortselect
 
 import GenericArpack
 
@@ -33,11 +33,11 @@ function symeigs(l::EigGenericArpack, matrices, nev::Int)
     return values, vectors, nconv ≥ n, stats.nopx
 end
 
-EigenValueSolvers.eigsolve(l::EigGenericArpack, J, nev::Int) = matrixrequired(l, J)
-EigenValueSolvers.geneigsolve(l::EigGenericArpack, A, B, nev::Int) = matrixrequired(l, A, B)
+EigenvalueSolvers.eigsolve(l::EigGenericArpack, J, nev::Int) = matrixrequired(l, J)
+EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A, B, nev::Int) = matrixrequired(l, A, B)
 
-EigenValueSolvers.eigsolve(l::EigGenericArpack, J::AbstractMatrix, nev::Int) = symeigs(l, (J,), nev)
-EigenValueSolvers.geneigsolve(l::EigGenericArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
+EigenvalueSolvers.eigsolve(l::EigGenericArpack, J::AbstractMatrix, nev::Int) = symeigs(l, (J,), nev)
+EigenvalueSolvers.geneigsolve(l::EigGenericArpack, A::AbstractMatrix, B::AbstractMatrix, nev::Int) =
     symeigs(l, (A, B), nev)
 
 end

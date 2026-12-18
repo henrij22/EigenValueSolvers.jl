@@ -1,4 +1,4 @@
-using EigenValueSolvers
+using EigenvalueSolvers
 using Test
 
 using Aqua
@@ -23,7 +23,7 @@ struct UnbackedSolver <: AbstractEigenSolver end
 
 # backend package that is never loaded
 struct UnloadedBackendSolver <: AbstractEigenSolver end
-EigenValueSolvers.backend(::UnloadedBackendSolver) = :NotLoadedBackend
+EigenvalueSolvers.backend(::UnloadedBackendSolver) = :NotLoadedBackend
 
 # `K` has eigenvalues of multiplicity two, and a Krylov method may well return only one copy
 # of such a pair. Comparing element by element against `REFERENCE` would therefore be flaky,
@@ -41,13 +41,13 @@ function withspectrum(spectrum, seedvector)
     return Matrix(Symmetric(Q * Diagonal(collect(float.(spectrum))) * transpose(Q)))
 end
 
-@testset "EigenValueSolvers.jl" begin
+@testset "EigenvalueSolvers.jl" begin
     @testset "Aqua.jl" begin
-        Aqua.test_all(EigenValueSolvers)
+        Aqua.test_all(EigenvalueSolvers)
     end
 
     @testset "targets" begin
-        for which in EigenValueSolvers.TARGETS
+        for which in EigenvalueSolvers.TARGETS
             @test EigDefault(which).which === which
             @test EigArpack(nothing, which).which === which
             @test EigArnoldiMethod(; which = which).which === which
@@ -78,8 +78,8 @@ end
     end
 
     @testset "supported targets" begin
-        @test supportedtargets(EigDefault) == EigenValueSolvers.TARGETS
-        @test supportedtargets(EigDefault()) == EigenValueSolvers.TARGETS
+        @test supportedtargets(EigDefault) == EigenvalueSolvers.TARGETS
+        @test supportedtargets(EigDefault()) == EigenvalueSolvers.TARGETS
         @test supportedtargets(EigLOBPCG) == (:LR, :SR)
         @test supportedtargets(EigGenericArpack) == (:LM, :SM, :LR, :SR)
 
@@ -103,14 +103,14 @@ end
         λ = [3.0, -1.0, 2.0]
         ϕ = Float64[1 2 3; 4 5 6; 7 8 9]
 
-        @test EigenValueSolvers.sortselect(λ, ϕ, 2, :LR) == ([3.0, 2.0], ϕ[:, [1, 3]])
-        @test EigenValueSolvers.sortselect(λ, ϕ, 2, :SR) == ([-1.0, 2.0], ϕ[:, [2, 3]])
-        @test EigenValueSolvers.sortselect(λ, ϕ, 2, :LM) == ([3.0, 2.0], ϕ[:, [1, 3]])
-        @test EigenValueSolvers.sortselect(λ, ϕ, 2, :SM) == ([-1.0, 2.0], ϕ[:, [2, 3]])
+        @test EigenvalueSolvers.sortselect(λ, ϕ, 2, :LR) == ([3.0, 2.0], ϕ[:, [1, 3]])
+        @test EigenvalueSolvers.sortselect(λ, ϕ, 2, :SR) == ([-1.0, 2.0], ϕ[:, [2, 3]])
+        @test EigenvalueSolvers.sortselect(λ, ϕ, 2, :LM) == ([3.0, 2.0], ϕ[:, [1, 3]])
+        @test EigenvalueSolvers.sortselect(λ, ϕ, 2, :SM) == ([-1.0, 2.0], ϕ[:, [2, 3]])
         # more eigenpairs requested than available
-        @test first(EigenValueSolvers.sortselect(λ, ϕ, 10, :SR)) == [-1.0, 2.0, 3.0]
+        @test first(EigenvalueSolvers.sortselect(λ, ϕ, 10, :SR)) == [-1.0, 2.0, 3.0]
         # eigenvectors stored as a vector of vectors
-        @test EigenValueSolvers.sortselect(λ, collect(eachcol(ϕ)), 2, :SR)[2] == [ϕ[:, 2], ϕ[:, 3]]
+        @test EigenvalueSolvers.sortselect(λ, collect(eachcol(ϕ)), 2, :SR)[2] == [ϕ[:, 2], ϕ[:, 3]]
     end
 
     @testset "small dense problems" begin
@@ -295,7 +295,7 @@ end
             )
             Random.seed!(lobpcgseed)
             λ, ϕ, converged, numops = l(A, nev)
-            by, rev = EigenValueSolvers.ordering(l.which)
+            by, rev = EigenvalueSolvers.ordering(l.which)
             exact = sort(spectrum; by = by, rev = rev)[1:nev]
 
             # the return types are part of the contract, and LOBPCG reports these
@@ -354,8 +354,8 @@ end
         spectrum = vcat(pairs, conj.(pairs), reals)
         nev = 4
 
-        for which in EigenValueSolvers.TARGETS
-            by, rev = EigenValueSolvers.ordering(which)
+        for which in EigenvalueSolvers.TARGETS
+            by, rev = EigenvalueSolvers.ordering(which)
             expected = by.(sort(spectrum; by = by, rev = rev)[1:nev])
             λ, _, converged, _ = EigArpack(nothing, which; maxiter = 1000)(A, nev)
             @test converged
@@ -404,7 +404,7 @@ end
         Bi = Matrix(Diagonal([isodd(i) ? 1.0 : -2.0 for i in 1:n]))
         exact = eigvals(Ks, Bi)
         for which in (:LR, :LM)
-            by, rev = EigenValueSolvers.ordering(which)
+            by, rev = EigenvalueSolvers.ordering(which)
             λ, ϕ, converged, _ = gev(EigArpack(nothing, which; maxiter = 1000), Ks, Bi, 3)
             @test converged
             @test eltype(λ) <: Real
@@ -428,7 +428,7 @@ end
             @test sort(λ; by = reim) ≈ sort(sort(exact; by = x -> abs(x - 4.2))[1:3]; by = reim)
         end
         for which in (:LI, :SI)
-            by, rev = EigenValueSolvers.ordering(which)
+            by, rev = EigenvalueSolvers.ordering(which)
             λ, _, converged, _ = gev(EigArpack(nothing, which; maxiter = 1000), Ac, B, 3)
             @test converged
             @test imag.(λ) ≈ imag.(sort(eigvals(Ac, B); by = by, rev = rev)[1:3])
@@ -501,12 +501,12 @@ end
 
     @testset "missing backend" begin
         # `EigDefault` needs no weak dependency, the others report the package they need
-        @test EigenValueSolvers.backend(EigDefault()) === nothing
-        @test EigenValueSolvers.backend(EigArpack()) === :Arpack
-        @test EigenValueSolvers.backend(EigArnoldiMethod()) === :ArnoldiMethod
-        @test EigenValueSolvers.backend(EigKrylovKit()) === :KrylovKit
-        @test EigenValueSolvers.backend(EigLOBPCG()) === :IterativeSolvers
-        @test EigenValueSolvers.backend(EigGenericArpack()) === :GenericArpack
+        @test EigenvalueSolvers.backend(EigDefault()) === nothing
+        @test EigenvalueSolvers.backend(EigArpack()) === :Arpack
+        @test EigenvalueSolvers.backend(EigArnoldiMethod()) === :ArnoldiMethod
+        @test EigenvalueSolvers.backend(EigKrylovKit()) === :KrylovKit
+        @test EigenvalueSolvers.backend(EigLOBPCG()) === :IterativeSolvers
+        @test EigenvalueSolvers.backend(EigGenericArpack()) === :GenericArpack
 
         @test_throws ArgumentError UnbackedSolver()(rand(2, 2), 1)
         @test_throws ArgumentError gev(UnbackedSolver(), rand(2, 2), rand(2, 2), 1)

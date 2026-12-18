@@ -1,6 +1,6 @@
-module EigenValueSolversArnoldiMethodExt
+module EigenvalueSolversArnoldiMethodExt
 
-using EigenValueSolvers: EigenValueSolvers, EigArnoldiMethod, matrixrequired, ShiftInvert, sortselect
+using EigenvalueSolvers: EigenvalueSolvers, EigArnoldiMethod, matrixrequired, ShiftInvert, sortselect
 using LinearAlgebra: LinearAlgebra
 
 import ArnoldiMethod
@@ -17,10 +17,10 @@ function checkarnoldiwhich(which::Symbol)
     return which
 end
 
-EigenValueSolvers.eigsolve(l::EigArnoldiMethod, J, nev::Int) = matrixrequired(l, J)
-EigenValueSolvers.geneigsolve(l::EigArnoldiMethod, A, B, nev::Int) = matrixrequired(l, A, B)
+EigenvalueSolvers.eigsolve(l::EigArnoldiMethod, J, nev::Int) = matrixrequired(l, J)
+EigenvalueSolvers.geneigsolve(l::EigArnoldiMethod, A, B, nev::Int) = matrixrequired(l, A, B)
 
-function EigenValueSolvers.eigsolve(l::EigArnoldiMethod, J::AbstractMatrix, nev::Int)
+function EigenvalueSolvers.eigsolve(l::EigArnoldiMethod, J::AbstractMatrix, nev::Int)
     n = min(nev, size(J, 1))
 
     if isnothing(l.sigma)
@@ -45,7 +45,7 @@ function EigenValueSolvers.eigsolve(l::EigArnoldiMethod, J::AbstractMatrix, nev:
     return values, vectors, history.converged, history.mvproducts
 end
 
-function EigenValueSolvers.geneigsolve(l::EigArnoldiMethod, A::AbstractMatrix, B::AbstractMatrix, nev::Int)
+function EigenvalueSolvers.geneigsolve(l::EigArnoldiMethod, A::AbstractMatrix, B::AbstractMatrix, nev::Int)
     n = min(nev, size(A, 1))
 
     # A⋅x = λ⋅B⋅x is solved with the shift-invert method

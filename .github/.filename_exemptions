@@ -5,10 +5,10 @@
 ./Manifest.toml
 ./docs/Project.toml
 ./docs/Manifest.toml
-./src/EigenValueSolvers.jl
-./ext/EigenValueSolversArpackExt.jl
-./ext/EigenValueSolversArnoldiMethodExt.jl
-./ext/EigenValueSolversKrylovKitExt.jl
-./ext/EigenValueSolversIterativeSolversExt.jl
-./ext/EigenValueSolversGenericArpackExt.jl
+./src/EigenvalueSolvers.jl
+./ext/EigenvalueSolversArpackExt.jl
+./ext/EigenvalueSolversArnoldiMethodExt.jl
+./ext/EigenvalueSolversKrylovKitExt.jl
+./ext/EigenvalueSolversIterativeSolversExt.jl
+./ext/EigenvalueSolversGenericArpackExt.jl
 ./.github/workflows/*.yml

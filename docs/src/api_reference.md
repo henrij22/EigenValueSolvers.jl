@@ -1,5 +1,5 @@
 ```@meta
-CurrentModule = EigenValueSolvers
+CurrentModule = EigenvalueSolvers
 ```
 
 # API Reference
@@ -7,7 +7,7 @@ CurrentModule = EigenValueSolvers
 ## Exported
 
 ```@docs
-EigenValueSolvers
+EigenvalueSolvers
 gev
 geteigenvector
 getsolver
@@ -16,18 +16,18 @@ supportedtargets
 
 ## Not exported
 
-These have to be qualified with `EigenValueSolvers.`. Except for [`TARGETS`](@ref), they are
+These have to be qualified with `EigenvalueSolvers.`. Except for [`TARGETS`](@ref), they are
 not part of the public interface, but a new solver builds on them.
 
 ```@docs
 TARGETS
-EigenValueSolvers.eigsolve
-EigenValueSolvers.geneigsolve
-EigenValueSolvers.checktarget
-EigenValueSolvers.sortselect
-EigenValueSolvers.ordering
-EigenValueSolvers.backend
-EigenValueSolvers.matrixrequired
+EigenvalueSolvers.eigsolve
+EigenvalueSolvers.geneigsolve
+EigenvalueSolvers.checktarget
+EigenvalueSolvers.sortselect
+EigenvalueSolvers.ordering
+EigenvalueSolvers.backend
+EigenvalueSolvers.matrixrequired
 ```
 
 ## Index
