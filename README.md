@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#installation-not-yet-registered">Installation</a> ·
+  <a href="#installation">Installation</a> ·
   <a href="#development">Development</a> ·
   <a href="https://henrij22.github.io/EigenvalueSolvers.jl/dev">Documentation</a>
 </p>
@@ -56,7 +56,7 @@ works on `BigFloat` matrices.
 
 See the [documentation](https://henrij22.github.io/EigenvalueSolvers.jl/stable) for details.
 
-## Installation (not yet registered)
+## Installation
 
 ```julia
 using Pkg

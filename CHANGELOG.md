@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v1.0.0
+
+First release registered in the General registry.
+
 ### Breaking
 
 - The package was renamed from `EigenValueSolvers` to `EigenvalueSolvers` ("eigenvalue" is
